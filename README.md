@@ -29,7 +29,7 @@ ML engineer focused on the systems layer: how models run fast, how decisions get
 | Cache hit rate | 81% |
 | Success rate @ concurrency=10 | 100% |
 
-→ [`llm-inference-serving`](https://github.com/anviit/llm-inference-serving) — FastAPI gateway → Redis cache → FP16 PyTorch → RTX 4050L. Fused Triton attention kernel, asyncio-locked GPU access, fire-and-forget cache writes.
+→ [`llm-inference-serving`](https://github.com/anviit/llm-inference-serving) — FastAPI gateway → Redis cache → FP16 PyTorch (SDPA) → RTX 4050L. Asyncio-locked GPU access, fire-and-forget cache writes.
 
 ---
 
