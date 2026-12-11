@@ -56,7 +56,7 @@ ML engineer focused on the systems layer: how models run fast, how decisions get
 | Undercut (lap 22) | 0.6% | 5.67 | 8.7 |
 | 2-stop S→M→H | 0.0% | 5.81 | 8.4 |
 
-~550 rollouts/second on a single laptop CPU core. The PPO agent (Silverstone, 300-seed evaluation) wins 59% of races (18.5 expected points) — on par with never pitting and behind a scripted pit-soft-on-lap-16 baseline (71%, 20.4 points), so beating rule-based strategy is still an open problem in the repo, documented with the evaluation script.
+~550 rollouts/second on a single laptop CPU core. The PPO agent (Silverstone, 300-seed evaluation, four independently trained models) wins 59–62% of races (18.4–18.9 expected points) — on par with never pitting (58%, 18.2) and behind a scripted pit-soft-on-lap-16 baseline (71%, 20.4), so beating rule-based strategy is still an open problem, documented with the evaluation script.
 
 → [`autonomous-strategy-engine`](https://github.com/anviit/autonomous-strategy-engine) — physics-informed tyre/fuel/weather models, 10k–100k MC rollouts, PPO on an 8-dim sensor observation, 27 passing tests.
 
