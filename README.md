@@ -24,7 +24,7 @@ ML engineer focused on the systems layer: how models run fast, how decisions get
 | Metric | Value |
 |---|---|
 | TTFT P50 | 28 ms |
-| Decode speed | 39.4 tok/s (~85% of memory bandwidth) |
+| Decode speed | 39.4 tok/s (~45% of the memory-bandwidth ceiling) |
 | Cache hit latency P50 | 2 ms |
 | Cache hit rate | 81% |
 | Success rate @ concurrency=10 | 100% |
