@@ -47,16 +47,18 @@ ML engineer focused on the systems layer: how models run fast, how decisions get
 
 ---
 
-**Reinforcement learning for real-time decisions** — physics-informed simulation + PPO agent for F1 race strategy. The same architecture applies to ADAS planning, EV energy management, and hybrid powertrain arbitration.
+**Reinforcement learning for real-time decisions** — physics-informed race simulator, Monte Carlo strategy evaluation and a PPO pit-strategy agent. The same architecture applies to ADAS planning, EV energy management, and hybrid powertrain arbitration.
 
-| Agent | E[Position] | E[Points] |
-|---|---|---|
-| Rule-based baseline (1-stop M→H) | 3.09 | 15.8 |
-| **PPO agent** | **1.00** | **25.0** |
+| Monza, 2,000 Monte Carlo races | Win% | E[Position] | E[Points] |
+|---|---|---|---|
+| 1-stop S→H (lap 20) | 100% | 1.00 | 25.0 |
+| 1-stop M→H (lap 24) | 18.3% | 3.09 | 15.8 |
+| Undercut (lap 22) | 0.6% | 5.67 | 8.7 |
+| 2-stop S→M→H | 0.0% | 5.81 | 8.4 |
 
-+58% points vs baseline. Monte Carlo planner runs at 870 rollouts/second on a single CPU core.
+~550 rollouts/second on a single laptop CPU core. The PPO agent (Silverstone, 300-seed evaluation) wins 59% of races (18.5 expected points) — on par with never pitting and behind a scripted pit-soft-on-lap-16 baseline (71%, 20.4 points), so beating rule-based strategy is still an open problem in the repo, documented with the evaluation script.
 
-→ [`autonomous-strategy-engine`](https://github.com/anviit/autonomous-strategy-engine) — physics-informed tyre/fuel/weather models, 10k–100k MC rollouts, PPO on 8-dim sensor observation, 27 passing tests.
+→ [`autonomous-strategy-engine`](https://github.com/anviit/autonomous-strategy-engine) — physics-informed tyre/fuel/weather models, 10k–100k MC rollouts, PPO on an 8-dim sensor observation, 27 passing tests.
 
 ---
 
