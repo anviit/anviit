@@ -19,16 +19,17 @@ ML engineer focused on the systems layer: how models run fast, how decisions get
 
 ---
 
-**Quantised attention inference** — Triton causal attention + INT8 weight-only linear, profiled and measured on a 6 GB RTX 4050 Laptop.
+**Quantised attention inference** — Triton causal attention + a fused INT8 dequant-GEMM kernel, profiled and measured on a 6 GB RTX 4050 Laptop.
 
 | Result | Value |
 |---|---|
 | Attention vs PyTorch (B=1–2, H=4–8, T=128–512) | **2.0–4.9×** faster |
-| Mini transformer block (attention + linear) | **3.0×** faster, **38%** less peak VRAM |
+| INT8 linear at decode sizes (M=1–16) vs fp16 cuBLAS | **1.55–1.95×** faster (large-M prefill ≈ parity, 0.91–1.11×) |
 | INT8 weight storage | **2×** smaller than fp16, <1% error |
+| Mini transformer block (attention + INT8 linear) | **3.7×** faster, **38%** less peak VRAM |
 | Phi-3 Mini decode vs HF `generate()` | 1.18× — attention is ~1% of CUDA time (7.6 GB of weights stream over PCIe on a 6 GB GPU) |
 
-→ [`triton-int8-inference`](https://github.com/anviit/triton-int8-inference) · [`phi3-triton-decode`](https://github.com/anviit/phi3-triton-decode) — every figure is a `triton.testing.do_bench` median; the repos also document what *didn't* work (unfused INT8 dequant is slower than fp16; no gain on toy-scale nanoGPT).
+→ [`triton-int8-inference`](https://github.com/anviit/triton-int8-inference) · [`phi3-triton-decode`](https://github.com/anviit/phi3-triton-decode) — every figure is a `triton.testing.do_bench` median; the repos also document what *didn't* work (the unfused INT8 dequant is 2–7× slower than fp16 until fused; no gain on toy-scale nanoGPT).
 
 ---
 
