@@ -66,7 +66,7 @@ ML engineer focused on the systems layer: how models run fast, how decisions get
 
 `Python` · `Triton` · `PyTorch` · `CUDA` · `FastAPI` · `Redis` · `Docker` · `Stable-Baselines3` · `NumPy` · `scikit-learn`
 
-Production experience: `LoRA/QLoRA` fine-tuning · `Whisper` ASR · `RAG` (FAISS, Pinecone) · `Gemini Vision` · medical NLP
+Production experience: `LoRA/QLoRA` fine-tuning · `Whisper` ASR · `RAG` (FAISS, Pinecone) · `Gemini Vision`
 
 ---
 
